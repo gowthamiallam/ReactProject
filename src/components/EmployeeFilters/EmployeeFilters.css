@@ -1,0 +1,19 @@
+.filters-section {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+}
+
+.filter-grid {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.filter-grid input,
+.filter-grid select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}

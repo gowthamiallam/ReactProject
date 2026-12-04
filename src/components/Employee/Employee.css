@@ -1,0 +1,11 @@
+.employee-container {
+  padding: 25px;
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+  min-height: 100vh;
+}
+
+.employee-container h1 {
+  color: #26344a;
+  margin-bottom: 25px;
+}
