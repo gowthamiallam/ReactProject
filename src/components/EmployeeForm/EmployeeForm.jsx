@@ -1,149 +1,149 @@
 
 import './EmployeeForm.css';
 
-function EmployeeForm() {
+function EmployeeForm(props) {
+
+  // TYPESCRIPT OR JAVASCRIPTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+  // const submit = () => {
+
+  //   const employee = {
+  //     id: 1,
+  //     name: "John",
+  //     department: "IT",
+  //     salary: 50000
+  //   };
+
+  //   props.onAddEmployee(employee);
+  // };
+
+
+  //We can write the function in both ways like normal function as well as call back function
+  function submit(event) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const employee = Object.fromEntries(formData.entries());
+    console.log("Employee Details:", employee);
+  }
+
+  // (or)
+  // const submit = () => {
+  //   console.log("test");
+  // };
+
+  // HTML CODESSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+
+  // return (
+  //   <div>
+  //     <h2>Add Employee</h2>
+
+  //     <button onClick={submit}>
+  //       Add Employee
+  //     </button>
+  //   </div>
+  // );
+
   return (
-    <div className="employee-form">
+    <form onSubmit={submit}>
 
-      <form>
+      <section className="form-section">
+        <h2>1. Personal Information</h2>
 
-        {/* Section 1 */}
-        <section className="form-section">
-          <h2>1. Personal Information</h2>
+        <div className="form-grid">
 
-          <div className="form-grid">
-            <div>
-              <label>First Name</label>
-              <input type="text" placeholder="First Name" />
-            </div>
-
-            <div>
-              <label>Last Name</label>
-              <input type="text" placeholder="Last Name" />
-            </div>
-
-            <div>
-              <label>Date of Birth</label>
-              <input type="date" />
-            </div>
-
-            <div>
-              <label>Gender</label>
-              <select>
-                <option>Select Gender</option>
-                <option>Male</option>
-                <option>Female</option>
-                <option>Other</option>
-              </select>
-            </div>
+          <div>
+            <label>First Name</label>
+            <input
+              type="text"
+              name="firstName"
+              placeholder="First Name"
+            />
           </div>
-        </section>
 
-        {/* Section 2 */}
-        <section className="form-section">
-          <h2>2. Contact Information</h2>
-
-          <div className="form-grid">
-            <div>
-              <label>Email</label>
-              <input type="email" placeholder="Email" />
-            </div>
-
-            <div>
-              <label>Phone Number</label>
-              <input type="tel" placeholder="Phone Number" />
-            </div>
-
-            <div>
-              <label>Address</label>
-              <input type="text" placeholder="Address" />
-            </div>
-
-            <div>
-              <label>City</label>
-              <input type="text" placeholder="City" />
-            </div>
+          <div>
+            <label>Last Name</label>
+            <input
+              type="text"
+              name="lastName"
+              placeholder="Last Name"
+            />
           </div>
-        </section>
 
-        {/* Section 3 */}
-        <section className="form-section">
-          <h2>3. Employment Information</h2>
-
-          <div className="form-grid">
-            <div>
-              <label>Employee ID</label>
-              <input type="text" placeholder="Employee ID" />
-            </div>
-
-            <div>
-              <label>Department</label>
-              <select>
-                <option>Select Department</option>
-                <option>IT</option>
-                <option>HR</option>
-                <option>Finance</option>
-                <option>Marketing</option>
-              </select>
-            </div>
-
-            <div>
-              <label>Designation</label>
-              <input type="text" placeholder="Designation" />
-            </div>
-
-            <div>
-              <label>Joining Date</label>
-              <input type="date" />
-            </div>
+          <div>
+            <label>Date of Birth</label>
+            <input
+              type="date"
+              name="dateOfBirth"
+            />
           </div>
-        </section>
 
-        {/* Section 4 */}
-        <section className="form-section">
-          <h2>4. Salary Information</h2>
-
-          <div className="form-grid">
-            <div>
-              <label>Basic Salary</label>
-              <input type="number" placeholder="Basic Salary" />
-            </div>
-
-            <div>
-              <label>Allowance</label>
-              <input type="number" placeholder="Allowance" />
-            </div>
-
-            <div>
-              <label>Employment Type</label>
-              <select>
-                <option>Select Type</option>
-                <option>Full Time</option>
-                <option>Part Time</option>
-                <option>Contract</option>
-              </select>
-            </div>
-
-            <div>
-              <label>Work Location</label>
-              <input type="text" placeholder="Work Location" />
-            </div>
+          <div>
+            <label>Gender</label>
+            <select name="gender">
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
           </div>
-        </section>
 
-        <div className="form-actions">
-          <button type="reset" className="reset-btn">
-            Reset
-          </button>
-
-          <button type="submit" className="save-btn">
-            Save Employee
-          </button>
         </div>
+      </section>
 
-      </form>
+      <section className="form-section">
+        <h2>2. Contact Information</h2>
 
-    </div>
+        <div className="form-grid">
+
+          <div>
+            <label>Email</label>
+            <input
+              type="email"
+              name="email"
+              placeholder="Email"
+            />
+          </div>
+
+          <div>
+            <label>Phone Number</label>
+            <input
+              type="tel"
+              name="phoneNumber"
+              placeholder="Phone Number"
+            />
+          </div>
+
+          <div>
+            <label>Address</label>
+            <input
+              type="text"
+              name="address"
+              placeholder="Address"
+            />
+          </div>
+
+          <div>
+            <label>City</label>
+            <input
+              type="text"
+              name="city"
+              placeholder="City"
+            />
+          </div>
+
+        </div>
+      </section>
+
+      <div className="form-actions">
+        <button type="reset" className="reset-btn">
+          Reset
+        </button>
+
+        <button type="submit" className="save-btn">
+          Save Employee
+        </button>
+      </div>
+
+    </form>
   );
 }
 

@@ -125,7 +125,7 @@ import Employee from './components/Employee/Employee';
 // }
 
 
-
+// Consider here Employee is the parent component sometimes
 function App() {
   return (
     <div className="app-layout">
@@ -134,7 +134,7 @@ function App() {
       <main className="main-content">
         {/* <Content /> */}
         <div>
-          <Employee />
+          <Employee />  
         </div>
       </main>
 
