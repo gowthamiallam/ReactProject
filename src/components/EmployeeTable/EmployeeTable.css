@@ -1,35 +1,163 @@
-.table-section {
-  background: white;
-  padding: 20px;
-  border-radius: 8px;
-  overflow-x: auto;
-}
 
-table {
+.employee-table-container {
   width: 100%;
+  max-width: 1400px;
+  margin: 30px auto;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+}
+
+.table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  gap: 15px;
+}
+
+.table-heading h2 {
+  color: #1e293b;
+  font-size: 23px;
+  margin-bottom: 6px;
+}
+
+.table-heading p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.employee-count {
+  background: #eff6ff;
+  color: #2563eb;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+}
+
+.employee-table {
+  width: 100%;
+  min-width: 1200px;
   border-collapse: collapse;
-  min-width: 650px;
-}
-
-th,
-td {
-  padding: 12px;
-  border: 1px solid #ddd;
   text-align: left;
+  font-size: 14px;
 }
 
-th {
-  background: #26344a;
+.employee-table thead {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.employee-table th {
+  padding: 17px 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.employee-table td {
+  padding: 16px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.employee-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.employee-table tbody tr:hover {
+  background: #eff6ff;
+  transition: background 0.2s ease;
+}
+
+.employee-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.employee-id {
+  color: #2563eb !important;
+  font-weight: 600;
+}
+
+.employee-name {
+  color: #1e293b !important;
+  font-weight: 600;
+}
+
+.department-badge {
+  display: inline-block;
+  background: #e0e7ff;
+  color: #3730a3;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.table-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.table-edit-btn,
+.table-delete-btn {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 13px;
   color: white;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.2s;
 }
 
-.edit-btn {
+.table-edit-btn {
   background: #2563eb;
-  color: white;
-  margin-right: 5px;
 }
 
-.delete-btn {
+.table-edit-btn:hover {
+  background: #1d4ed8;
+}
+
+.table-delete-btn {
+  background: #ef4444;
+}
+
+.table-delete-btn:hover {
   background: #dc2626;
-  color: white;
+}
+
+.empty-table {
+  text-align: center;
+  padding: 45px !important;
+}
+
+.empty-state h3 {
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  color: #94a3b8;
+}
+
+@media (max-width: 768px) {
+  .employee-table-container {
+    padding: 15px;
+  }
+
+  .table-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }

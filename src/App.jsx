@@ -5,7 +5,7 @@ import viteLogo from './assets/vite.svg'
 import './App.css'
 import Welcome from './Welcome';
 import Header from './components/Header/Header';
-import Content from './components/Content/Content';
+// import Content from './components/Content/Content';
 import Footer from './components/Footer/Footer';
 import Employee from './components/Employee/Employee';
 

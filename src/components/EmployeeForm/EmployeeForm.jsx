@@ -1,221 +1,189 @@
-
-import './EmployeeForm.css';
+import React from "react";
+import "./EmployeeForm.css";
 import { useRef } from "react";
-function EmployeeForm(props) {
 
-  // TYPESCRIPT OR JAVASCRIPTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
-  // const submit = () => {
-
-  //   const employee = {
-  //     id: 1,
-  //     name: "John",
-  //     department: "IT",
-  //     salary: 50000
-  //   };
-
-  //   props.onAddEmployee(employee);
-  // };
+function EmployeeForm({ onAddEmployee, onClose }) {
 
   const formRef = useRef(null);
-  //We can write the function in both ways like normal function as well as call back function
-  function submit(event) {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const employee = Object.fromEntries(formData.entries());
-    console.log("Employee Details:", employee);
-  }
-
-  // (or)
-  // const submit = () => {
-  //   console.log("test");
-  // };
-
-
-  function submitForm(event){
-     event.preventDefault();
-
-    const formData = new FormData(event.currentTarget);
-    const employee = Object.fromEntries(formData.entries());
-
-    console.log("Employee Details on submit form new function:", employee);
-
-    const addEmployeeObj = {
-      name: employee.firstName + " " + employee.lastName,
-      dob: employee.dateOfBirth,
-      gender: employee.gender,
-    };
-
-    console.log(addEmployeeObj);
-
-    props.onAddEmployee(addEmployeeObj);
-
-    // Reset form
-    formRef.current.reset();
-  }
   const handleSubmit = (event) => {
     event.preventDefault();
 
     const formData = new FormData(event.currentTarget);
     const employee = Object.fromEntries(formData.entries());
+    console.log(employee, "formdata");
 
-    console.log("Employee Details:", employee);
-
-    const addEmployeeObj = {
-      name: employee.firstName + " " + employee.lastName,
-      dob: employee.dateOfBirth,
-      gender: employee.gender,
-    };
-
-    console.log(addEmployeeObj);
-
-    props.onAddEmployee(addEmployeeObj);
-
+    onAddEmployee(employee);
     // Reset form
     formRef.current.reset();
   };
-
-  const handleReset = () => {
-    setEmployee({
-      name: "",
-      dob: "",
-      gender: "",
-    });
-  };
-
-  // const [formData, setFormData] = useState({
-  //   name: "",
-  //   dob: "",
-  //   gender: "",
-  // });
-
-  // const handleSubmit = (e) => {
-  //   const { name, value } = e.target;
-
-  //   setFormData((prevData) => ({
-  //     ...prevData,
-  //     [name]: value
-  //   }));
-  // };
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  // HTML CODESSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
-
+  function resetForm() {
+    // Reset form
+    formRef.current.reset();
+  }
 
   return (
-    <form ref={formRef} onSubmit={submitForm}>
+    <div className="modal-overlay">
+      <div className="employee-form-modal">
 
-      <section className="form-section">
-        <h2>1. Personal Information</h2>
-
-        <div className="form-grid">
-
+        <div className="form-header">
           <div>
-            <label>First Name</label>
-            <input
-              type="text"
-              name="firstName"
-              placeholder="First Name"
-            />
+            <h2>Add New Employee</h2>
+            <p>Enter employee details below</p>
           </div>
 
-          <div>
-            <label>Last Name</label>
-            <input
-              type="text"
-              name="lastName"
-              placeholder="Last Name"
-            />
-          </div>
-
-          <div>
-            <label>Date of Birth</label>
-            <input
-              type="date"
-              name="dateOfBirth"
-            />
-          </div>
-
-          <div>
-            <label>Gender</label>
-            <select name="gender">
-              <option value="">Select Gender</option>
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-
+          <button
+            type="button"
+            className="close-btn"
+            onClick={onClose}
+          >
+            ×
+          </button>
         </div>
-      </section>
 
-      {/* <section className="form-section">
-        <h2>2. Contact Information</h2>
+        <form ref={formRef} onSubmit={handleSubmit}>
 
-        <div className="form-grid">
+          {/* Personal Information */}
+          <div className="form-section">
+            <h3>Personal Information</h3>
 
-          <div>
-            <label>Email</label>
-            <input
-              type="email"
-              name="email"
-              placeholder="Email"
-            />
+            <div className="form-grid">
+
+              <div className="form-group">
+                <label>Full Name *</label>
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="Enter full name"
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Date of Birth *</label>
+                <input
+                  type="date"
+                  name="dob"
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Gender *</label>
+                <select name="gender" required defaultValue="">
+                  <option value="" disabled>Select Gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div className="form-group">
+                <label>Email Address *</label>
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="example@gmail.com"
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Phone Number *</label>
+                <input
+                  type="tel"
+                  name="phone"
+                  placeholder="Enter phone number"
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Address</label>
+                <input
+                  type="text"
+                  name="address"
+                  placeholder="Enter address"
+                />
+              </div>
+
+            </div>
           </div>
 
-          <div>
-            <label>Phone Number</label>
-            <input
-              type="tel"
-              name="phoneNumber"
-              placeholder="Phone Number"
-            />
+          {/* Employment Details */}
+          <div className="form-section">
+            <h3>Employment Details</h3>
+
+            <div className="form-grid">
+
+              <div className="form-group">
+                <label>Department *</label>
+                <select name="department" required defaultValue="">
+                  <option value="" disabled>Select Department</option>
+                  <option value="IT">IT</option>
+                  <option value="HR">Human Resources</option>
+                  <option value="Finance">Finance</option>
+                  <option value="Marketing">Marketing</option>
+                  <option value="Sales">Sales</option>
+                </select>
+              </div>
+
+              <div className="form-group">
+                <label>Designation *</label>
+                <input
+                  type="text"
+                  name="designation"
+                  placeholder="Enter designation"
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Joining Date *</label>
+                <input
+                  type="date"
+                  name="joiningDate"
+                  required
+                />
+              </div>
+
+              <div className="form-group">
+                <label>Employment Type</label>
+                <select name="employmentType" defaultValue="Full-time">
+                  <option value="Full-time">Full-time</option>
+                  <option value="Part-time">Part-time</option>
+                  <option value="Contract">Contract</option>
+                  <option value="Intern">Intern</option>
+                </select>
+              </div>
+
+            </div>
           </div>
 
-          <div>
-            <label>Address</label>
-            <input
-              type="text"
-              name="address"
-              placeholder="Address"
-            />
+          {/* Form Buttons */}
+          <div className="form-actions">
+            <button
+              type="button"
+              className="cancel-btn"
+              onClick={onClose}
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              className="cancel-btn"
+              onClick={resetForm}
+            >
+              Reset
+            </button>
+
+            <button type="submit" className="save-btn">
+              + Save Employee
+            </button>
           </div>
 
-          <div>
-            <label>City</label>
-            <input
-              type="text"
-              name="city"
-              placeholder="City"
-            />
-          </div>
-
-        </div>
-      </section> */}
-
-      <div className="form-actions">
-        <button type="reset" className="reset-btn">
-          Reset
-        </button>
-
-        <button type="submit" className="save-btn">
-          Save Employee
-        </button>
+        </form>
       </div>
-
-    </form>
+    </div>
   );
 }
 
