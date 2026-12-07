@@ -1,6 +1,6 @@
 
 import './EmployeeForm.css';
-
+import { useRef } from "react";
 function EmployeeForm(props) {
 
   // TYPESCRIPT OR JAVASCRIPTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
@@ -16,7 +16,7 @@ function EmployeeForm(props) {
   //   props.onAddEmployee(employee);
   // };
 
-
+  const formRef = useRef(null);
   //We can write the function in both ways like normal function as well as call back function
   function submit(event) {
     event.preventDefault();
@@ -30,20 +30,92 @@ function EmployeeForm(props) {
   //   console.log("test");
   // };
 
+
+  function submitForm(event){
+     event.preventDefault();
+
+    const formData = new FormData(event.currentTarget);
+    const employee = Object.fromEntries(formData.entries());
+
+    console.log("Employee Details on submit form new function:", employee);
+
+    const addEmployeeObj = {
+      name: employee.firstName + " " + employee.lastName,
+      dob: employee.dateOfBirth,
+      gender: employee.gender,
+    };
+
+    console.log(addEmployeeObj);
+
+    props.onAddEmployee(addEmployeeObj);
+
+    // Reset form
+    formRef.current.reset();
+  }
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(event.currentTarget);
+    const employee = Object.fromEntries(formData.entries());
+
+    console.log("Employee Details:", employee);
+
+    const addEmployeeObj = {
+      name: employee.firstName + " " + employee.lastName,
+      dob: employee.dateOfBirth,
+      gender: employee.gender,
+    };
+
+    console.log(addEmployeeObj);
+
+    props.onAddEmployee(addEmployeeObj);
+
+    // Reset form
+    formRef.current.reset();
+  };
+
+  const handleReset = () => {
+    setEmployee({
+      name: "",
+      dob: "",
+      gender: "",
+    });
+  };
+
+  // const [formData, setFormData] = useState({
+  //   name: "",
+  //   dob: "",
+  //   gender: "",
+  // });
+
+  // const handleSubmit = (e) => {
+  //   const { name, value } = e.target;
+
+  //   setFormData((prevData) => ({
+  //     ...prevData,
+  //     [name]: value
+  //   }));
+  // };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   // HTML CODESSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
 
-  // return (
-  //   <div>
-  //     <h2>Add Employee</h2>
-
-  //     <button onClick={submit}>
-  //       Add Employee
-  //     </button>
-  //   </div>
-  // );
 
   return (
-    <form onSubmit={submit}>
+    <form ref={formRef} onSubmit={submitForm}>
 
       <section className="form-section">
         <h2>1. Personal Information</h2>
@@ -89,7 +161,7 @@ function EmployeeForm(props) {
         </div>
       </section>
 
-      <section className="form-section">
+      {/* <section className="form-section">
         <h2>2. Contact Information</h2>
 
         <div className="form-grid">
@@ -131,7 +203,7 @@ function EmployeeForm(props) {
           </div>
 
         </div>
-      </section>
+      </section> */}
 
       <div className="form-actions">
         <button type="reset" className="reset-btn">

@@ -92,28 +92,30 @@ function EmployeeTable(props) {
           <tr>
             <th>ID</th>
             <th>Name</th>
-            <th>Department</th>
-            <th>Salary</th>
+            <th>Date Of Birth</th>
+            <th>Gender</th>
             <th>ACTION</th>
           </tr>
         </thead>
 
         <tbody>
-          {props.employees.map((emp) => (
-            <tr key={emp.id}>
+          {props.employees.map((emp,index) => (
+            <tr key={index}>
               <td>{emp.id}</td>
               <td>{emp.name}</td>
-              <td>{emp.department}</td>
-              <td>{emp.salary}</td>
+              <td>{emp.dob}</td>
+              <td>{emp.gender}</td>
+              {/* <td>{emp.department}</td>
+              <td>{emp.salary}</td> */}
               <td>
-               <button className="edit-btn">
+                <button className="edit-btn">
                   Edit
-                 </button>
+                </button>
 
                 <button className="delete-btn">
-                   Delete
+                  Delete
                 </button>
-               </td>
+              </td>
             </tr>
           ))}
         </tbody>

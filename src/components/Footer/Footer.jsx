@@ -1,9 +1,16 @@
-import './Footer.css';
+import "./Footer.css";
+
 function Footer() {
-    return (
-        <footer className="footer">
-            <p>Copyright 2026,,</p>
-        </footer>
-    );
+  return (
+    <footer className="app-footer">
+      <p>
+        © {new Date().getFullYear()} EmployeeHub.
+        All Rights Reserved.
+      </p>
+
+      <span>Employee Management System | Version 1.0</span>
+    </footer>
+  );
 }
+
 export default Footer;
