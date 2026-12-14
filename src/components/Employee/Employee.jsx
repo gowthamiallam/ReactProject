@@ -39,6 +39,60 @@ function Employee() {
 
   // console.log(employees)
 
+  //Edit employee from the table 
+  const [editingEmployee, setEditingEmployee] = useState(null);
+  const handleEditEmployee = (employee) => {
+    setEditingEmployee(employee);
+    setShowModal(true);
+  };
+
+  const handleSaveEmployee = (employee) => {
+
+    if (editingEmployee) {
+
+      // Update existing employee
+      setEmployees((prevEmployees) =>
+        prevEmployees.map((emp) =>
+          emp.id === editingEmployee.id
+            ? { ...employee, id: emp.id }
+            : emp
+        )
+      );
+
+    } else {
+
+      // Add new employee
+      const newEmployee = {
+        ...employee,
+        id: Date.now()
+      };
+
+      setEmployees((prevEmployees) => [
+        ...prevEmployees,
+        newEmployee
+      ]);
+
+    }
+
+    setShowModal(false);
+    setEditingEmployee(null);
+  };
+
+  //Delete Employee from the table 
+  const handleDeleteEmployee = (id) => {
+
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this employee?"
+    );
+
+    if (confirmDelete) {
+      setEmployees((prevEmployees) =>
+        prevEmployees.filter((emp) => emp.id !== id)
+      );
+    }
+  };
+
+  // HTML CODEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
   return (
     <div className="employee-container">
 
@@ -58,13 +112,23 @@ function Employee() {
       </div>
 
       {/* Employee table */}
-      <EmployeeTable employees={employees} />
+      <EmployeeTable employees={employees} onEdit={handleEditEmployee} onDelete={handleDeleteEmployee} />
 
       {/* Employee form modal */}
-      {showModal && (
+      {/* {showModal && (
         <EmployeeForm
           onAddEmployee={handleAddEmployee}
           onClose={() => setShowModal(false)}
+        />
+      )} */}
+      {showModal && (
+        <EmployeeForm
+          onAddEmployee={handleSaveEmployee}
+          employeeToEdit={editingEmployee}
+          onClose={() => {
+            setShowModal(false);
+            setEditingEmployee(null);
+          }}
         />
       )}
 

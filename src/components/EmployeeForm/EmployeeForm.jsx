@@ -2,7 +2,7 @@ import React from "react";
 import "./EmployeeForm.css";
 import { useRef } from "react";
 
-function EmployeeForm({ onAddEmployee, onClose }) {
+function EmployeeForm({ onAddEmployee, employeeToEdit, onClose }) {
 
   const formRef = useRef(null);
   const handleSubmit = (event) => {
@@ -27,8 +27,8 @@ function EmployeeForm({ onAddEmployee, onClose }) {
 
         <div className="form-header">
           <div>
-            <h2>Add New Employee</h2>
-            <p>Enter employee details below</p>
+            <h2>{employeeToEdit ? 'Edit Employee' : 'Add New Employee'}</h2>
+            {/* <p>Enter employee details below</p> */}
           </div>
 
           <button
@@ -38,6 +38,16 @@ function EmployeeForm({ onAddEmployee, onClose }) {
           >
             ×
           </button>
+          {/* <button
+            type="button"
+            className="close-btn"
+            onClick={() => {
+              setEditingEmployee(null);
+              setShowModal(true);
+            }}
+          >
+            + Add Employee
+          </button> */}
         </div>
 
         <form ref={formRef} onSubmit={handleSubmit}>
@@ -54,6 +64,7 @@ function EmployeeForm({ onAddEmployee, onClose }) {
                   type="text"
                   name="name"
                   placeholder="Enter full name"
+                  defaultValue={employeeToEdit?.name || ""}
                   required
                 />
               </div>
@@ -63,13 +74,14 @@ function EmployeeForm({ onAddEmployee, onClose }) {
                 <input
                   type="date"
                   name="dob"
+                  defaultValue={employeeToEdit?.dob || ""}
                   required
                 />
               </div>
 
               <div className="form-group">
                 <label>Gender *</label>
-                <select name="gender" required defaultValue="">
+                <select name="gender" required defaultValue={employeeToEdit?.gender || ""}>
                   <option value="" disabled>Select Gender</option>
                   <option value="Male">Male</option>
                   <option value="Female">Female</option>
@@ -83,6 +95,7 @@ function EmployeeForm({ onAddEmployee, onClose }) {
                   type="email"
                   name="email"
                   placeholder="example@gmail.com"
+                  defaultValue={employeeToEdit?.email || ""}
                   required
                 />
               </div>
@@ -93,6 +106,7 @@ function EmployeeForm({ onAddEmployee, onClose }) {
                   type="tel"
                   name="phone"
                   placeholder="Enter phone number"
+                  defaultValue={employeeToEdit?.phone || ""}
                   required
                 />
               </div>
@@ -103,6 +117,7 @@ function EmployeeForm({ onAddEmployee, onClose }) {
                   type="text"
                   name="address"
                   placeholder="Enter address"
+                  defaultValue={employeeToEdit?.address || ""}
                 />
               </div>
 
@@ -117,7 +132,7 @@ function EmployeeForm({ onAddEmployee, onClose }) {
 
               <div className="form-group">
                 <label>Department *</label>
-                <select name="department" required defaultValue="">
+                <select name="department" required defaultValue={employeeToEdit?.department || ""}>
                   <option value="" disabled>Select Department</option>
                   <option value="IT">IT</option>
                   <option value="HR">Human Resources</option>
@@ -133,6 +148,7 @@ function EmployeeForm({ onAddEmployee, onClose }) {
                   type="text"
                   name="designation"
                   placeholder="Enter designation"
+                  defaultValue={employeeToEdit?.designation || ""}
                   required
                 />
               </div>
@@ -142,13 +158,15 @@ function EmployeeForm({ onAddEmployee, onClose }) {
                 <input
                   type="date"
                   name="joiningDate"
+                  defaultValue={employeeToEdit?.joiningDate || ""}
                   required
                 />
               </div>
 
               <div className="form-group">
                 <label>Employment Type</label>
-                <select name="employmentType" defaultValue="Full-time">
+                <select name="employmentType" defaultValue={employeeToEdit?.employmentType || ""}>
+                  <option value="" disabled>Select Employment Type</option>
                   <option value="Full-time">Full-time</option>
                   <option value="Part-time">Part-time</option>
                   <option value="Contract">Contract</option>
@@ -177,7 +195,7 @@ function EmployeeForm({ onAddEmployee, onClose }) {
             </button>
 
             <button type="submit" className="save-btn">
-              + Save Employee
+              {employeeToEdit ? "Update Employee" : "+ Save Employee"}
             </button>
           </div>
 
