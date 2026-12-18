@@ -8,6 +8,7 @@ import Header from './components/Header/Header';
 // import Content from './components/Content/Content';
 import Footer from './components/Footer/Footer';
 import Employee from './components/Employee/Employee';
+import { EmployeeProvider } from './components/context/EmployeeContext'
 
 // function App() {
 //   const [count, setCount] = useState(0)
@@ -134,7 +135,12 @@ function App() {
       <main className="main-content">
         {/* <Content /> */}
         <div>
-          <Employee />  
+          {/* WITH CONTEXT API */}
+          <EmployeeProvider>
+            <Employee />
+          </EmployeeProvider>
+          {/* WITHOUT CONTEXT API */}
+          {/* <Employee /> */}
         </div>
       </main>
 

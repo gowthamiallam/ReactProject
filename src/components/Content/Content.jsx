@@ -367,3 +367,22 @@
 // }
 
 // export default EmployeeForm;
+
+
+
+
+
+
+
+
+// Employee.jsx
+
+// Main employee component
+
+// EmployeeFilters -Search/filter
+
+
+// EmployeeForm - Add/edit
+
+
+// EmployeeTable -Display/delete
